@@ -166,9 +166,13 @@ def join_files(file_path):
 
         # ensures proper line ending on the contents of the file
         # tries naive detection and then ensures that the proper
-        # line ending is applied
+        # line ending is applied, to every line so that the endings
+        # of the joined files are never mixed in the contents
         is_windows = b"\r\n" in string_value
         line_end = b"\r\n" if is_windows else b"\n"
+        if is_windows:
+            string_value = string_value.replace(b"\r\n", b"\n")
+            string_value = string_value.replace(b"\n", b"\r\n")
         string_value = string_value.strip() + line_end
 
         # minifies and compresses the string value according

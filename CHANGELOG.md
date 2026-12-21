@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * Newline setting of the encoding configurations being ignored
 * Newline and rule options rejected by the encoding and stylesheets command lines
+* Joined files mixing the line endings of the files they join
 
 ## [0.7.1] - 2026-03-12
 

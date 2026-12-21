@@ -39,10 +39,11 @@ import admin_scripts.base.join as join
 class JoinTest(unittest.TestCase):
 
     def setUp(self):
-        self.directory_path = tempfile.mkdtemp()
+        self.temp_dir = tempfile.mkdtemp()
 
     def tearDown(self):
-        shutil.rmtree(self.directory_path)
+        if os.path.exists(self.temp_dir):
+            shutil.rmtree(self.temp_dir)
 
     def test_join_files(self):
         self._write("first.js", b"first\n")
@@ -50,18 +51,36 @@ class JoinTest(unittest.TestCase):
         self._write(
             "bundle.join.json", b'{"bundle.js": {"files": ["first.js", "second.js"]}}'
         )
-        join.join_files(os.path.join(self.directory_path, "bundle.join.json"))
+        join.join_files(os.path.join(self.temp_dir, "bundle.join.json"))
         self.assertEqual(self._read("bundle.js"), b"first\n\nsecond\n")
 
+    def test_join_files_windows(self):
+        self._write("first.js", b"first\r\n")
+        self._write("second.js", b"second\r\n")
+        self._write(
+            "bundle.join.json", b'{"bundle.js": {"files": ["first.js", "second.js"]}}'
+        )
+        join.join_files(os.path.join(self.temp_dir, "bundle.join.json"))
+        self.assertEqual(self._read("bundle.js"), b"first\r\n\r\nsecond\r\n")
+
+    def test_join_files_mixed(self):
+        self._write("first.js", b"first\n")
+        self._write("second.js", b"second\r\n")
+        self._write(
+            "bundle.join.json", b'{"bundle.js": {"files": ["first.js", "second.js"]}}'
+        )
+        join.join_files(os.path.join(self.temp_dir, "bundle.join.json"))
+        self.assertEqual(self._read("bundle.js"), b"first\r\n\r\nsecond\r\n")
+
     def _write(self, name, contents):
-        file = open(os.path.join(self.directory_path, name), "wb")
+        file = open(os.path.join(self.temp_dir, name), "wb")
         try:
             file.write(contents)
         finally:
             file.close()
 
     def _read(self, name):
-        file = open(os.path.join(self.directory_path, name), "rb")
+        file = open(os.path.join(self.temp_dir, name), "rb")
         try:
             return file.read()
         finally:
