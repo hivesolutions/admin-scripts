@@ -40,6 +40,21 @@ import admin_scripts.base.stylesheets as stylesheets
 
 class StylesheetsTest(unittest.TestCase):
 
+    def test_write_lines(self):
+        buffer = legacy.StringIO()
+        stylesheets.write_lines(buffer, ["margin: 0px;", "", "padding: 0px;"])
+        self.assertEqual(buffer.getvalue(), "margin: 0px;\n\npadding: 0px;\n")
+
+        buffer = legacy.StringIO()
+        stylesheets.write_lines(
+            buffer, ["margin: 0px;", "", "padding: 0px;"], avoid_empty=True
+        )
+        self.assertEqual(buffer.getvalue(), "margin: 0px;\npadding: 0px;\n")
+
+        buffer = legacy.StringIO()
+        stylesheets.write_lines(buffer, ["margin: 0px;"], windows_newline=True)
+        self.assertEqual(buffer.getvalue(), "margin: 0px;\r\n")
+
     def test_write_line(self):
         buffer = legacy.StringIO()
         stylesheets.write_line(buffer, "margin: 0px;  ")
@@ -240,9 +255,25 @@ main,
         result = result.read()
         self.assertEqual(result, expected)
 
+    def test_newline(self):
+        input = b""".first {\r\n    margin: 0px;\r\n}\r\n"""
+        buffer = legacy.BytesIO(input)
+        result = stylesheets.cleanup_properties(buffer, property_order=("margin",))
+        result.seek(0)
+        result = result.read()
+        self.assertEqual(result, ".first {\n    margin: 0px 0px 0px 0px;\n}\n")
+
+        buffer = legacy.BytesIO(input)
+        result = stylesheets.cleanup_properties(
+            buffer, windows_newline=True, property_order=("margin",)
+        )
+        result.seek(0)
+        result = result.read()
+        self.assertEqual(result, ".first {\r\n    margin: 0px 0px 0px 0px;\r\n}\r\n")
+
     def test_main(self):
-        directory_path = tempfile.mkdtemp()
-        file_path = os.path.join(directory_path, "file.css")
+        temp_dir = tempfile.mkdtemp()
+        file_path = os.path.join(temp_dir, "file.css")
         try:
             file = open(file_path, "wb")
             try:
@@ -267,4 +298,4 @@ main,
             finally:
                 file.close()
         finally:
-            shutil.rmtree(directory_path)
+            shutil.rmtree(temp_dir)

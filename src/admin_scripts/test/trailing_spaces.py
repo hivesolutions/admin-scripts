@@ -40,11 +40,12 @@ import admin_scripts.base.trailing_spaces as trailing_spaces
 class TrailingSpacesTest(unittest.TestCase):
 
     def setUp(self):
-        self.directory_path = tempfile.mkdtemp()
-        self.file_path = os.path.join(self.directory_path, "file.txt")
+        self.temp_dir = tempfile.mkdtemp()
+        self.file_path = os.path.join(self.temp_dir, "file.txt")
 
     def tearDown(self):
-        shutil.rmtree(self.directory_path)
+        if os.path.exists(self.temp_dir):
+            shutil.rmtree(self.temp_dir)
 
     def test_remove_trailing_newlines(self):
         self._write(b"first\r\nsecond\r\n\r\n\r\n")

@@ -40,11 +40,15 @@ import admin_scripts.base.encoding as encoding
 class EncodingTest(unittest.TestCase):
 
     def setUp(self):
-        self.directory_path = tempfile.mkdtemp()
-        self.file_path = os.path.join(self.directory_path, "file.txt")
+        self.temp_dir = tempfile.mkdtemp()
+        self.file_path = os.path.join(self.temp_dir, "file.txt")
 
     def tearDown(self):
-        shutil.rmtree(self.directory_path)
+        if self.temp_dir in sys.path:
+            sys.path.remove(self.temp_dir)
+        sys.modules.pop("windows", None)
+        if os.path.exists(self.temp_dir):
+            shutil.rmtree(self.temp_dir)
 
     def test_convert_encoding(self):
         self._write(b"first\r\nsecond\r\n")
@@ -71,6 +75,30 @@ class EncodingTest(unittest.TestCase):
             self._main(["encoding", self.file_path, "-u"])
         self.assertEqual(context.exception.code, 0)
         self.assertEqual(self._read(), b"first\nsecond\n")
+
+    def test_main_configuration(self):
+        self._write(b"first\nsecond\n")
+        configuration_path = os.path.join(self.temp_dir, "windows.py")
+        file = open(configuration_path, "wb")
+        try:
+            file.write(b"""configurations = (
+    {
+        "recursive": False,
+        "source_encoding": "utf-8",
+        "target_encoding": "utf-8",
+        "windows_newline": True,
+        "replacements_list": (),
+        "file_extensions": (),
+        "file_exclusion": (),
+    },
+)
+""")
+        finally:
+            file.close()
+        with self.assertRaises(SystemExit) as context:
+            self._main(["encoding", self.file_path, "-c", configuration_path])
+        self.assertEqual(context.exception.code, 0)
+        self.assertEqual(self._read(), b"first\r\nsecond\r\n")
 
     def _main(self, arguments):
         argv = sys.argv

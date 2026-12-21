@@ -44,11 +44,12 @@ except ImportError:
 class JssourceTest(unittest.TestCase):
 
     def setUp(self):
-        self.directory_path = tempfile.mkdtemp()
-        self.file_path = os.path.join(self.directory_path, "file.js")
+        self.temp_dir = tempfile.mkdtemp()
+        self.file_path = os.path.join(self.temp_dir, "file.js")
 
     def tearDown(self):
-        shutil.rmtree(self.directory_path)
+        if os.path.exists(self.temp_dir):
+            shutil.rmtree(self.temp_dir)
 
     @unittest.skipIf(jsbeautifier == None, "jsbeautifier not available")
     def test_jssource_file(self):
