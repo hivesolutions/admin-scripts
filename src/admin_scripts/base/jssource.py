@@ -85,7 +85,7 @@ def jssource_file(file_path, beautify=True, encoding="utf-8"):
         opts.end_with_newline = True
         opts.preserve_newlines = True
         opts.operator_position = "after-newline"
-        opts.eol = "\r\n"
+        opts.eol = "\n"
         result = jsbeautifier.beautify(contents, opts=opts)
 
         # determines if the result from the beautification process

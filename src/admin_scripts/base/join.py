@@ -134,7 +134,7 @@ def join_files(file_path):
             # otherwise the separator must
             # be written
             else:
-                string_buffer.write(b"\r\n")
+                string_buffer.write(b"\n")
 
             # retrieves the complete file path by joining the
             # directory path and the current "file"

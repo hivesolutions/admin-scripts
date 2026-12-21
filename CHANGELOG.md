@@ -14,10 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 * Line endings of the files normalized to LF
+* Scripts write LF line endings by default, keeping CRLF only for the native Windows files
 
 ### Fixed
 
-*
+* Newline setting of the encoding configurations being ignored
+* Newline and rule options rejected by the encoding and stylesheets command lines
 
 ## [0.7.1] - 2026-03-12
 

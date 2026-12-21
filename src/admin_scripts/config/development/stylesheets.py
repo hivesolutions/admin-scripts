@@ -31,7 +31,7 @@ __license__ = "Apache License, Version 2.0"
 configurations = (
     {
         "recursive": True,
-        "windows_newline": True,
+        "windows_newline": False,
         "fix_extra_newlines": True,
         "property_order": (
             "align-items",

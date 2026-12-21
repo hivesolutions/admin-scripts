@@ -46,7 +46,7 @@ SPACE_TAB = b"    "
 """ The space tab string """
 
 
-def remove_trailing_newlines(file_path, windows_newline=True):
+def remove_trailing_newlines(file_path, windows_newline=False):
     """
     Removes the extra newlines in the file with the given
     file path.
@@ -129,7 +129,7 @@ def remove_trailing_newlines(file_path, windows_newline=True):
         file.close()
 
 
-def remove_trailing_spaces(file_path, tab_to_spaces, windows_newline=True):
+def remove_trailing_spaces(file_path, tab_to_spaces, windows_newline=False):
     """
     Removes the extra spaces or tabs in every line of the
     file contents.
@@ -327,7 +327,7 @@ def main():
     recursive = False
     tab_to_spaces = False
     trailing_newlines = False
-    windows_newline = True
+    windows_newline = False
     file_extensions = None
     file_exclusion = None
     configuration_file_path = None

@@ -33,7 +33,7 @@ configurations = (
         "recursive": True,
         "source_encoding": "Cp1252",
         "target_encoding": "utf-8",
-        "windows_newline": True,
+        "windows_newline": False,
         "replacements_list": (),
         "file_extensions": (
             "js",
@@ -66,11 +66,7 @@ configurations = (
             "hx",
             "as",
             "mxml",
-            "bat",
             "tpl",
-            "vcproj",
-            "csproj",
-            "sln",
             "sol",
             "strings",
             "conf",
@@ -89,6 +85,15 @@ configurations = (
         "source_encoding": "Cp1252",
         "target_encoding": "utf-8",
         "windows_newline": True,
+        "replacements_list": (),
+        "file_extensions": ("bat", "vcproj", "csproj", "sln"),
+        "file_exclusion": ("android-sdk",),
+    },
+    {
+        "recursive": True,
+        "source_encoding": "Cp1252",
+        "target_encoding": "utf-8",
+        "windows_newline": False,
         "replacements_list": (
             ("# -*- coding: Cp1252 -*-\n", "# -*- coding: utf-8 -*-\n"),
         ),
@@ -99,7 +104,7 @@ configurations = (
         "recursive": True,
         "source_encoding": "Cp1252",
         "target_encoding": "utf-8",
-        "windows_newline": True,
+        "windows_newline": False,
         "replacements_list": (("# encoding: Cp1252\n", "# encoding: utf-8\n"),),
         "file_extensions": ("rb",),
         "file_exclusion": ("android-sdk",),
@@ -108,7 +113,7 @@ configurations = (
         "recursive": True,
         "source_encoding": "Cp1252",
         "target_encoding": "utf-8",
-        "windows_newline": True,
+        "windows_newline": False,
         "replacements_list": (
             (
                 '@charset "Cp1252";\n',
@@ -122,7 +127,7 @@ configurations = (
         "recursive": True,
         "source_encoding": "Cp1252",
         "target_encoding": "utf-8",
-        "windows_newline": True,
+        "windows_newline": False,
         "replacements_list": (
             (
                 "encoding/<project>=Cp1252\n",

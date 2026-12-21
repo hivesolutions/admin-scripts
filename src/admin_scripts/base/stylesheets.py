@@ -233,7 +233,7 @@ def get_property_index(property_line, property_order, line_number):
     return property_index
 
 
-def write_lines(output_buffer, lines, windows_newline=True, avoid_empty=False):
+def write_lines(output_buffer, lines, windows_newline=False, avoid_empty=False):
     """
     Writes the provided lines to the output buffer, considering the windows
     newline option.
@@ -260,7 +260,7 @@ def write_lines(output_buffer, lines, windows_newline=True, avoid_empty=False):
         )
 
 
-def write_line(output_buffer, line, windows_newline=True, avoid_empty=False):
+def write_line(output_buffer, line, windows_newline=False, avoid_empty=False):
     """
     Writes the provided line to the output buffer, considering the windows
     newline option. This is considered a normalization operation.
@@ -627,7 +627,7 @@ def skip_rule(start_line, rules_skip):
 
 def cleanup_properties(
     input_buffer,
-    windows_newline=True,
+    windows_newline=False,
     fix_extra_newlines=True,
     property_order=(),
     rules_skip=(),
@@ -1093,7 +1093,7 @@ def main():
     # sets the default values for the parameters
     path = sys.argv[1]
     recursive = False
-    windows_newline = True
+    windows_newline = False
     fix_extra_newlines = False
     property_order = None
     rules_skip = None
@@ -1102,7 +1102,7 @@ def main():
     configuration_file_path = None
 
     try:
-        options, _arguments = getopt.getopt(sys.argv[2:], "rp:e:w:c:", [])
+        options, _arguments = getopt.getopt(sys.argv[2:], "runp:s:e:w:c:", [])
     except getopt.GetoptError:
         # prints a series of message about the correct
         # usage of the command line and the exits the
@@ -1117,7 +1117,7 @@ def main():
         if option == "-r":
             recursive = True
         if option == "-u":
-            windows_newline = True
+            windows_newline = False
         if option == "-n":
             fix_extra_newlines = True
         if option == "-p":

@@ -107,7 +107,7 @@ def convert_encoding(
     file_path,
     source_encoding,
     target_encoding,
-    windows_newline=True,
+    windows_newline=False,
     replacements_list=None,
 ):
     """
@@ -340,7 +340,7 @@ def main():
     configuration_file_path = None
 
     try:
-        options, _arguments = getopt.getopt(sys.argv[2:], "rs:t:x:e:w:c:", [])
+        options, _arguments = getopt.getopt(sys.argv[2:], "rs:t:ux:e:w:c:", [])
     except getopt.GetoptError:
         # prints a series of messages about the command line
         # error that occurred and then exits with an error
@@ -358,7 +358,7 @@ def main():
         elif option == "-t":
             target_encoding = value
         elif option == "-u":
-            windows_newline = value
+            windows_newline = False
         elif option == "-x":
             replacements_list = [value.strip() for value in value.split(",")]
         elif option == "-e":
@@ -386,7 +386,7 @@ def main():
         recursive = configuration["recursive"]
         source_encoding = configuration["source_encoding"] or "utf-8"
         target_encoding = configuration["target_encoding"] or "utf-8"
-        windows_newline = configuration["windows_newline"] or True
+        windows_newline = configuration["windows_newline"] or False
         replacements_list = configuration["replacements_list"] or ()
         file_extensions = configuration["file_extensions"] or ()
         file_exclusion = configuration["file_exclusion"] or ()

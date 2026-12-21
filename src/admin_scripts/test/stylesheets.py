@@ -28,13 +28,26 @@ __copyright__ = "Copyright (c) 2008-2025 Hive Solutions Lda."
 __license__ = "Apache License, Version 2.0"
 """ The license for the module """
 
+import os
+import sys
+import shutil
 import legacy
+import tempfile
 import unittest
 
 import admin_scripts.base.stylesheets as stylesheets
 
 
 class StylesheetsTest(unittest.TestCase):
+
+    def test_write_line(self):
+        buffer = legacy.StringIO()
+        stylesheets.write_line(buffer, "margin: 0px;  ")
+        self.assertEqual(buffer.getvalue(), "margin: 0px;\n")
+
+        buffer = legacy.StringIO()
+        stylesheets.write_line(buffer, "margin: 0px;  ", windows_newline=True)
+        self.assertEqual(buffer.getvalue(), "margin: 0px;\r\n")
 
     def test_rules(self):
         input = b""".property>.sub  >   .sub-sub  ,
@@ -226,3 +239,32 @@ main,
         result.seek(0)
         result = result.read()
         self.assertEqual(result, expected)
+
+    def test_main(self):
+        directory_path = tempfile.mkdtemp()
+        file_path = os.path.join(directory_path, "file.css")
+        try:
+            file = open(file_path, "wb")
+            try:
+                file.write(b".first {\r\n    margin: 0px;\r\n}\r\n")
+            finally:
+                file.close()
+
+            argv = sys.argv
+            sys.argv = ["stylesheets", file_path, "-u", "-n", "-p", "margin", "-s", "@"]
+            try:
+                with self.assertRaises(SystemExit) as context:
+                    stylesheets.main()
+            finally:
+                sys.argv = argv
+            self.assertEqual(context.exception.code, 0)
+
+            file = open(file_path, "rb")
+            try:
+                self.assertEqual(
+                    file.read(), b".first {\n    margin: 0px 0px 0px 0px;\n}\n"
+                )
+            finally:
+                file.close()
+        finally:
+            shutil.rmtree(directory_path)
