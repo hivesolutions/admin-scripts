@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Line endings of the files normalized to LF
 * Scripts write LF line endings by default, keeping CRLF only for the native Windows files
 * Python release candidate removed from the continuous integration pipeline
+* Latest version of the checkout action in the CI workflows
 
 ### Fixed
 
