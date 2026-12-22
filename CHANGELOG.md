@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Scripts write LF line endings by default, keeping CRLF only for the native Windows files
 * Python release candidate removed from the continuous integration pipeline
 * Latest version of the checkout action in the CI workflows
+* Python 3.13, 3.14 and 3.15 in the continuous integration pipeline
+* Releases built on Python 3.15
 
 ### Fixed
 
